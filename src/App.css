@@ -1,0 +1,52 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body { background-color: #121212; color: #ffffff; padding-bottom: 70px; }
+
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background-color: #000000; border-bottom: 1px solid #282828;
+}
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a { color: #b3b3b3; text-decoration: none; font-weight: bold; }
+.nav-links a:hover { color: #1db954; }
+
+.container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1.5rem; }
+
+.song-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
+}
+.song-card {
+  background: #181818; padding: 1.2rem; border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid transparent; transition: 0.2s;
+}
+.song-card:hover { background: #282828; }
+.song-card.playing { border-color: #1db954; }
+.song-card p { color: #b3b3b3; font-size: 0.9rem; margin-top: 0.3rem; }
+
+button {
+  background: #1db954; color: #000; border: none; padding: 0.5rem 1rem;
+  border-radius: 20px; font-weight: bold; cursor: pointer;
+}
+button:hover { background: #1ed760; }
+
+.song-form {
+  background: #181818; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;
+  display: flex; flex-direction: column; gap: 0.8rem; max-width: 450px;
+}
+.song-form input {
+  padding: 0.7rem; border-radius: 4px; border: 1px solid #333;
+  background: #282828; color: white;
+}
+.error { color: #ff5555; font-size: 0.9rem; }
+
+.player-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #181818;
+  border-top: 1px solid #282828; padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+@media (max-width: 600px) {
+  .navbar { flex-direction: column; gap: 0.8rem; }
+  .player-bar { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
